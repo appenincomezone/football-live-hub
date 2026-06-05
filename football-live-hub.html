@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Live Hub – Live Matches, Fixtures, Results & Football News</title>
+<meta name="description" content="Get football news, match fixtures, results, tournament updates, football schedules and official live broadcast information from around the world.">
+<meta name="keywords" content="football live, fixtures, results, football news, world cup 2026, premier league, champions league">
+<meta property="og:title" content="Football Live Hub – Live Matches, Fixtures, Results & Football News">
+<meta property="og:description" content="Get football news, match fixtures, results, tournament updates, football schedules and official live broadcast information from around the world.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://footballlivehub.blogspot.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "Football Live Hub",
+  "url": "https://footballlivehub.blogspot.com",
+  "description": "Live football scores, fixtures, results and news"
+}
+</script>
+<style>
+  :root {
+    --bg: #111111;
+    --bg2: #181818;
+    --bg3: #1e1e1e;
+    --bg4: #252525;
+    --primary: #00C853;
+    --primary-dark: #009624;
+    --primary-glow: rgba(0,200,83,0.18);
+    --live: #FF1744;
+    --live-glow: rgba(255,23,68,0.2);
+    --text: #FFFFFF;
+    --text2: #BBBBBB;
+    --text3: #888888;
+    --border: rgba(255,255,255,0.08);
+    --card: #1a1a1a;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ── TICKER ── */
+  .ticker-bar {
+    background: var(--primary);
+    color: #000;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    height: 34px;
+  }
+  .ticker-label {
+    background: #000;
+    color: var(--primary);
+    padding: 0 18px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: .1em;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 60px;
+    animation: tickerScroll 38s linear infinite;
+    white-space: nowrap;
+    padding-left: 40px;
+  }
+  @keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-track span::before { content: "⚽ "; }
+
+  /* ── HEADER ── */
+  header {
+    background: #0a0a0a;
+    border-bottom: 2px solid var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0,0,0,.6);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .logo span { color: var(--primary); }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: all .2s;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--primary); background: var(--primary-glow); }
+  nav a.live-nav {
+    color: var(--live);
+    background: var(--live-glow);
+    border: 1px solid rgba(255,23,68,.3);
+    display: flex; align-items: center; gap: 6px;
+  }
+  nav a.live-nav::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--live);
+    border-radius: 50%;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  nav a.wc { color: #FFD600; }
+  nav a.wc:hover { background: rgba(255,214,0,.1); }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .menu-toggle span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text); margin: 5px 0;
+    transition: all .3s;
+  }
+  /* Header ad banner */
+  .header-ad {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 8px;
+  }
+  .ad-placeholder {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--bg3);
+    border: 1px dashed var(--border);
+    color: var(--text3);
+    font-size: 12px;
+    font-family: var(--font-body);
+    border-radius: 4px;
+    letter-spacing: .05em;
+  }
+  .ad-728 { width: min(728px, 100%); height: 90px; }
+  .ad-300 { width: 300px; height: 250px; max-width: 100%; }
+  .ad-320 { width: 320px; height: 100px; max-width: 100%; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: #0a0a0a;
+    overflow: hidden;
+    min-height: 480px;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(0,200,83,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,200,83,.06) 0%, transparent 60%);
+  }
+  .hero-pitch {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(0,200,83,.04) 60px),
+      repeating-linear-gradient(180deg, transparent, transparent 59px, rgba(0,200,83,.04) 60px);
+    background-size: 60px 60px;
+    opacity: .5;
+  }
+  .hero-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 80px 20px;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--live-glow);
+    border: 1px solid rgba(255,23,68,.3);
+    color: var(--live);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .12em;
+    padding: 5px 14px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--live);
+    border-radius: 50%;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.8); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: .95;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .hero h1 em { color: var(--primary); font-style: normal; }
+  .hero-sub {
+    color: var(--text2);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--primary);
+    color: #000;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 4px;
+    border: none; cursor: pointer;
+    transition: all .25s;
+    box-shadow: 0 0 30px rgba(0,200,83,.3);
+  }
+  .btn-primary:hover {
+    background: #00e060;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 40px rgba(0,200,83,.5);
+  }
+  .btn-primary svg { flex-shrink: 0; }
+  .hero-stat-box {
+    background: rgba(26,26,26,.9);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+  }
+  .hero-stat-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-stat-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 36px;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 4px; letter-spacing: .05em; text-transform: uppercase; }
+
+  /* ── LAYOUT ── */
+  .main-layout {
+    max-width: 1320px; margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+    margin-top: 40px;
+    margin-bottom: 60px;
+  }
+  .content-area { min-width: 0; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+  .section-header::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0;
+    width: 60px; height: 2px;
+    background: var(--primary);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .icon { color: var(--primary); font-size: 20px; }
+  .see-all {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: flex; align-items: center; gap: 5px;
+    transition: gap .2s;
+  }
+  .see-all:hover { gap: 9px; }
+  section { margin-bottom: 50px; }
+
+  /* ── MATCH CARDS ── */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .match-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--border);
+    transition: background .25s;
+  }
+  .match-card:hover { border-color: rgba(0,200,83,.3); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+  .match-card:hover::before { background: var(--primary); }
+  .match-card.live { border-color: rgba(255,23,68,.3); }
+  .match-card.live::before { background: var(--live); animation: livePulse 2s ease-in-out infinite; }
+  @keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .match-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .match-comp {
+    font-size: 11px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--text3);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .comp-dot { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; flex-shrink: 0; }
+  .badge {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 11px;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 3px;
+  }
+  .badge-live {
+    background: var(--live);
+    color: #fff;
+    display: flex; align-items: center; gap: 5px;
+    animation: badgePulse 1.5s ease-in-out infinite;
+  }
+  .badge-live::before { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes badgePulse { 0%,100%{box-shadow:0 0 0 rgba(255,23,68,.4)} 50%{box-shadow:0 0 12px rgba(255,23,68,.6)} }
+  .badge-upcoming { background: rgba(0,200,83,.15); color: var(--primary); border: 1px solid rgba(0,200,83,.3); }
+  .badge-ft { background: var(--bg4); color: var(--text3); }
+  .match-teams {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+  }
+  .team {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; flex: 1;
+  }
+  .team-badge {
+    width: 40px; height: 40px;
+    background: var(--bg4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    border: 1px solid var(--border);
+  }
+  .team-name { font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; }
+  .match-score {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    color: var(--text);
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 80px;
+    line-height: 1;
+  }
+  .match-score .time {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    font-family: var(--font-body);
+    margin-top: 4px;
+  }
+  .match-score .live-min {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--live);
+    font-family: var(--font-display);
+    margin-top: 4px;
+  }
+  .match-broadcast {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .match-broadcast strong { color: var(--text2); }
+
+  /* ── FIXTURE LIST ── */
+  .fixture-tabs {
+    display: flex; gap: 8px;
+    margin-bottom: 20px;
+    background: var(--bg2);
+    padding: 6px;
+    border-radius: 8px;
+    width: fit-content;
+  }
+  .fixture-tab {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 5px;
+    border: none; cursor: pointer;
+    background: transparent;
+    color: var(--text3);
+    transition: all .2s;
+  }
+  .fixture-tab.active { background: var(--primary); color: #000; }
+  .fixture-list { display: flex; flex-direction: column; gap: 8px; }
+  .fixture-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 120px 1fr auto 1fr 110px;
+    gap: 12px;
+    align-items: center;
+    transition: all .2s;
+  }
+  .fixture-item:hover { border-color: rgba(0,200,83,.25); }
+  .fixture-time {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--primary);
+  }
+  .fixture-time small { display: block; font-size: 11px; color: var(--text3); font-family: var(--font-body); font-weight: 400; }
+  .fixture-team { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  .fixture-team.right { justify-content: flex-end; flex-direction: row-reverse; }
+  .ft-badge { width: 28px; height: 28px; background: var(--bg4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .fixture-vs {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: 14px; color: var(--text3);
+    text-align: center;
+  }
+  .fixture-comp {
+    font-size: 12px; color: var(--text3);
+    text-align: right;
+    font-weight: 500;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  }
+
+  /* ── NEWS GRID ── */
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 18px; }
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all .25s;
+  }
+  .news-card:hover { border-color: rgba(0,200,83,.3); transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+  .news-img {
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+  }
+  .news-card.featured .news-img { height: 240px; }
+  .news-img-inner {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+  }
+  .news-card:hover .news-img-inner { transform: scale(1.05); }
+  .news-img-placeholder {
+    width: 100%; height: 100%;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+  }
+  .news-cat {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--primary);
+    color: #000;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .news-body { padding: 18px; }
+  .news-meta { font-size: 12px; color: var(--text3); margin-bottom: 8px; display: flex; gap: 12px; }
+  .news-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    transition: color .2s;
+  }
+  .news-card.featured .news-title { font-size: 22px; }
+  .news-card:hover .news-title { color: var(--primary); }
+  .news-excerpt { font-size: 13px; color: var(--text2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ── COMPETITION CARDS ── */
+  .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .comp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 18px;
+    display: flex; align-items: center; gap: 16px;
+    transition: all .25s;
+    cursor: pointer;
+  }
+  .comp-card:hover { border-color: var(--primary); background: var(--bg3); }
+  .comp-emoji { font-size: 36px; flex-shrink: 0; }
+  .comp-info { flex: 1; min-width: 0; }
+  .comp-name {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 16px;
+    line-height: 1.2; margin-bottom: 4px;
+  }
+  .comp-desc { font-size: 12px; color: var(--text3); }
+  .comp-arrow { color: var(--primary); font-size: 20px; flex-shrink: 0; }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 24px; }
+  .sidebar-widget {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .widget-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    background: var(--bg2);
+    border-bottom: 2px solid var(--primary);
+    color: var(--text);
+  }
+  .widget-body { padding: 16px 18px; }
+  .search-box {
+    display: flex;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .search-box:focus-within { border-color: var(--primary); }
+  .search-box input {
+    flex: 1; background: none; border: none; outline: none;
+    color: var(--text); padding: 10px 14px;
+    font-family: var(--font-body); font-size: 14px;
+  }
+  .search-box input::placeholder { color: var(--text3); }
+  .search-box button {
+    background: var(--primary); border: none; cursor: pointer;
+    padding: 10px 16px; color: #000; font-size: 16px;
+    transition: background .2s;
+  }
+  .search-box button:hover { background: #00e060; }
+  .post-list { display: flex; flex-direction: column; gap: 0; }
+  .post-item {
+    display: flex; gap: 12px; align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    transition: opacity .2s;
+  }
+  .post-item:last-child { border-bottom: none; }
+  .post-item:hover { opacity: .8; }
+  .post-thumb {
+    width: 58px; height: 48px;
+    background: var(--bg3);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .post-info { flex: 1; min-width: 0; }
+  .post-title { font-size: 13px; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-date { font-size: 11px; color: var(--text3); margin-top: 4px; }
+  .cat-list { display: flex; flex-direction: column; gap: 4px; }
+  .cat-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 5px;
+    transition: background .2s;
+    cursor: pointer;
+  }
+  .cat-item:hover { background: var(--bg3); }
+  .cat-name { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .cat-name::before { content: ''; width: 6px; height: 6px; background: var(--primary); border-radius: 50%; flex-shrink: 0; }
+  .cat-count { font-size: 11px; font-weight: 700; background: var(--bg4); padding: 2px 8px; border-radius: 20px; color: var(--text3); }
+  .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: none; cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 13px;
+    letter-spacing: .04em;
+    transition: all .2s; color: #fff;
+  }
+  .social-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .social-fb { background: #1877F2; }
+  .social-tw { background: #000; border: 1px solid #333; }
+  .social-yt { background: #FF0000; }
+  .social-tg { background: #229ED9; }
+
+  /* ── COMPETITIONS FULL ── */
+  .comp-section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .comp-full-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all .25s;
+  }
+  .comp-full-card:hover { border-color: rgba(0,200,83,.3); }
+  .comp-header {
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-header-emoji { font-size: 28px; }
+  .comp-header-name {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 18px;
+  }
+  .comp-header-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .comp-matches { padding: 14px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .mini-match {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mini-match:last-child { border-bottom: none; padding-bottom: 0; }
+  .mini-teams { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .mini-team { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .mini-team::before { content: ''; width: 14px; height: 14px; background: var(--bg4); border-radius: 50%; flex-shrink: 0; }
+  .mini-score {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 15px;
+    color: var(--text2);
+    text-align: center; min-width: 40px;
+  }
+  .mini-time {
+    font-size: 11px; color: var(--text3);
+    text-align: right; min-width: 50px;
+  }
+
+  /* ── WORLD CUP BANNER ── */
+  .wc-banner {
+    margin-bottom: 50px;
+    background: linear-gradient(135deg, #0a2540 0%, #1a3a5c 50%, #0a2540 100%);
+    border: 1px solid rgba(255,214,0,.2);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .wc-banner-inner {
+    padding: 36px 40px;
+    display: flex; align-items: center; gap: 40px;
+    position: relative; z-index: 2;
+  }
+  .wc-banner::before {
+    content: '🌐';
+    position: absolute; right: 30px; top: 50%; transform: translateY(-50%);
+    font-size: 120px; opacity: .06;
+  }
+  .wc-emoji { font-size: 64px; flex-shrink: 0; }
+  .wc-text { flex: 1; }
+  .wc-label {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 12px;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: #FFD600; margin-bottom: 8px;
+  }
+  .wc-title {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 32px;
+    text-transform: uppercase; line-height: 1;
+    margin-bottom: 10px;
+  }
+  .wc-sub { font-size: 14px; color: #aac; }
+  .btn-gold {
+    background: #FFD600; color: #000;
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 14px;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 4px;
+    border: none; cursor: pointer;
+    transition: all .2s; white-space: nowrap;
+    box-shadow: 0 0 20px rgba(255,214,0,.3);
+  }
+  .btn-gold:hover { background: #ffe033; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .footer-ad {
+    background: var(--bg2);
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 50px 20px 30px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-about { font-size: 13px; color: var(--text3); line-height: 1.7; margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .footer-social a {
+    width: 36px; height: 36px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all .2s;
+  }
+  .footer-social a:hover { background: var(--primary); border-color: var(--primary); }
+  .footer-heading {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 15px;
+    letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary);
+    display: inline-block;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links li a {
+    font-size: 13px; color: var(--text3);
+    display: flex; align-items: center; gap: 7px;
+    transition: color .2s;
+  }
+  .footer-links li a::before { content: '→'; color: var(--primary); font-size: 12px; }
+  .footer-links li a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--text3);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-bottom-links a { transition: color .2s; }
+  .footer-bottom-links a:hover { color: var(--primary); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    display: none;
+    background: #0a0a0a;
+    border-top: 1px solid var(--border);
+    padding: 12px 0;
+    flex-direction: column;
+  }
+  .mobile-nav a {
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 15px;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--text2);
+    padding: 12px 20px;
+    display: block;
+    border-bottom: 1px solid var(--border);
+    transition: color .2s;
+  }
+  .mobile-nav a:hover, .mobile-nav a.live-nav { color: var(--primary); }
+  .mobile-nav a.live-nav { color: var(--live); }
+  .mobile-nav.open { display: flex; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+    .news-grid { grid-template-columns: 1fr 1fr; }
+    .news-grid .news-card:first-child { grid-column: span 2; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stat-box { display: none; }
+  }
+  @media (max-width: 860px) {
+    .comp-grid { grid-template-columns: 1fr 1fr; }
+    .match-grid { grid-template-columns: 1fr; }
+    .comp-section-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .menu-toggle { display: block; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .sidebar { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .news-grid .news-card:first-child { grid-column: span 1; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .fixture-item { grid-template-columns: 80px 1fr auto 1fr; }
+    .fixture-item .fixture-comp { display: none; }
+    .wc-banner-inner { flex-direction: column; text-align: center; padding: 28px 20px; }
+    .wc-emoji { font-size: 48px; }
+    .hero h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header Ad Banner -->
+<div class="header-ad">
+  <div class="ad-placeholder ad-728">📢 Advertisement — 728×90 Header Banner (Adsterra / Google AdSense)</div>
+</div>
+
+<!-- Breaking News Ticker -->
+<div class="ticker-bar">
+  <div class="ticker-label">⚽ BREAKING</div>
+  <div class="ticker-track">
+    <span>Real Madrid 2–1 Man City | Champions League Semi-Final</span>
+    <span>Mbappé scores brace as France defeat Argentina 3–2</span>
+    <span>Premier League: Arsenal top with 2 games remaining</span>
+    <span>World Cup 2026: USA, Mexico, Canada host confirmed venues</span>
+    <span>Transfer: Bellingham linked with shock PSG move</span>
+    <span>UEFA confirm new Champions League format changes</span>
+    <span>Serie A: Inter clinch title after Napoli draw</span>
+    <span>Real Madrid 2–1 Man City | Champions League Semi-Final</span>
+    <span>Mbappé scores brace as France defeat Argentina 3–2</span>
+    <span>Premier League: Arsenal top with 2 games remaining</span>
+    <span>World Cup 2026: USA, Mexico, Canada host confirmed venues</span>
+    <span>Transfer: Bellingham linked with shock PSG move</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon">⚽</div>
+      Football<span>Live</span>Hub
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#" class="live-nav">Live Matches</a>
+      <a href="#">Fixtures</a>
+      <a href="#">Results</a>
+      <a href="#">News</a>
+      <a href="#" class="wc">🏆 World Cup 2026</a>
+      <a href="#">Premier League</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="menu-toggle" onclick="this.classList.toggle('open');document.getElementById('mobileNav').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#">Home</a>
+    <a href="#" class="live-nav">🔴 Live Matches</a>
+    <a href="#">Fixtures</a>
+    <a href="#">Results</a>
+    <a href="#">News</a>
+    <a href="#">🏆 World Cup 2026</a>
+    <a href="#">Premier League</a>
+    <a href="#">Contact</a>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pitch"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Live Football Coverage</div>
+      <h1>Watch Football<br><em>Live</em></h1>
+      <p class="hero-sub">Get today's football matches, fixtures, results, football news and tournament updates from around the world. Your ultimate source for the beautiful game.</p>
+      <a href="#" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        WATCH NOW
+      </a>
+    </div>
+    <div class="hero-stat-box">
+      <div class="hero-stat-title">Today's Statistics</div>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-num">24</div>
+          <div class="stat-label">Live Matches</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">68</div>
+          <div class="stat-label">Today's Games</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Competitions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">340</div>
+          <div class="stat-label">Teams</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hero Ad Banner -->
+<div style="background:var(--bg2);padding:16px;text-align:center;border-bottom:1px solid var(--border)">
+  <div class="ad-placeholder ad-728">📢 Hero Banner Advertisement — 728×90 (Adsterra / AdSense)</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-layout">
+  <main class="content-area">
+
+    <!-- Today's Matches -->
+    <section>
+      <div class="section-header">
+        <div class="section-title"><span class="icon">📅</span> Today's Matches</div>
+        <a href="#" class="see-all">View All →</a>
+      </div>
+      <div class="match-grid">
+        <!-- Card 1: Live -->
+        <div class="match-card live">
+          <div class="match-top">
+            <div class="match-comp"><span class="comp-dot"></span>UEFA Champions League</div>
+            <div class="badge badge-live">LIVE</div>
+          </div>
+          <div class="match-teams">
+            <div class="team">
+              <div class="team-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+              <div class="team-name">Manchester City</div>
+            </div>
+            <div class="match-score">
+              2 – 1
+              <span class="live-min">73'</span>
+            </div>
+            <div class="team">
+              <div class="team-badge">🇪🇸</div>
+              <div class="team-name">Real Madrid</div>
+            </div>
+          </div>
+          <div class="match-broadcast">📺 <strong>Broadcast:</strong>&nbsp;BT Sport, DAZN, Movistar+</div>
+        </div>
+        <!-- Card 2: Upcoming -->
+        <div class="match-card">
+          <div class="match-top">
+            <div class="match-comp"><span class="comp-dot"></span>Premier League</div>
+            <div class="badge badge-upcoming">19:45 BST</div>
+          </div>
+          <div class="match-teams">
+            <div class="team">
+              <div class="team-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+              <div class="team-name">Arsenal</div>
+            </div>
+            <div class="match-score">
+              VS
+              <span class="time">Kickoff</span>
+            </div>
+            <div class="team">
+              <div class="team-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+              <div class="team-name">Chelsea</div>
+            </div>
+          </div>
+          <div class="match-broadcast">📺 <strong>Broadcast:</strong>&nbsp;Sky Sports, NBC Sports, Canal+</div>
+        </div>
+        <!-- Card 3: Live -->
+        <div class="match-card live">
+          <div class="match-top">
+            <div class="match-comp"><span class="comp-dot"></span>La Liga</div>
+            <div class="badge badge-live">LIVE</div>
+          </div>
+          <div class="match-teams">
+            <div class="team">
+              <div class="team-badge">🇪🇸</div>
+              <div class="team-name">Barcelona</div>
+            </div>
+            <div class="match-score">
+              3 – 0
+              <span class="live-min">88'</span>
+            </div>
+            <div class="team">
+              <div class="team-badge">🇪🇸</div>
+              <div class="team-name">Sevilla</div>
+            </div>
+          </div>
+          <div class="match-broadcast">📺 <strong>Broadcast:</strong>&nbsp;Movistar+, ESPN, DAZN</div>
+        </div>
+        <!-- Card 4: Upcoming -->
+        <div class="match-card">
+          <div class="match-top">
+            <div class="match-comp"><span class="comp-dot"></span>Serie A</div>
+            <div class="badge badge-upcoming">21:00 CET</div>
+          </div>
+          <div class="match-teams">
+            <div class="team">
+              <div class="team-badge">🇮🇹</div>
+              <div class="team-name">Inter Milan</div>
+            </div>
+            <div class="match-score">
+              VS
+              <span class="time">Kickoff</span>
+            </div>
+            <div class="team">
+              <div class="team-badge">🇮🇹</div>
+              <div class="team-name">AC Milan</div>
+            </div>
+          </div>
+          <div class="match-broadcast">📺 <strong>Broadcast:</strong>&nbsp;DAZN Italy, Sky Sports</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Matches -->
+    <section>
+      <div class="section-header">
+        <div class="section-title" style="color:var(--live)"><span class="icon">🔴</span> Live Now</div>
+        <a href="#" class="see-all" style="color:var(--live)">All Live →</a>
+      </div>
+      <div class="match-grid">
+        <div class="match-card live">
+          <div class="match-top">
+            <div class="match-comp"><span class="comp-dot" style="background:var(--live)"></span>Bundesliga</div>
+            <div class="badge badge-live">LIVE</div>
+          </div>
+          <div class="match-teams">
+            <div class="team">
+              <div class="team-badge">🇩🇪</div>
+              <div class="team-name">Bayern Munich</div>
+            </div>
+            <div class="match-score">
+              1 – 1
+              <span class="live-min">56'</span>
+            </div>
+            <div class="team">
+              <div class="team-badge">🇩🇪</div>
+              <div class="team-name">Borussia Dortmund</div>
+            </div>
+          </div>
+          <div class="match-broadcast">📺 <strong>Broadcast:</strong>&nbsp;Sky Sport Bundesliga, DAZN</div>
+        </div>
+        <div class="match-card live">
+          <div class="match-top">
+            <div class="match-comp"><span class="comp-dot" style="background:var(--live)"></span>Ligue 1</div>
+            <div class="badge badge-live">LIVE</div>
+          </div>
+          <div class="match-teams">
+            <div class="team">
+              <div class="team-badge">🇫🇷</div>
+              <div class="team-name">PSG</div>
+            </div>
+            <div class="match-score">
+              4 – 0
+              <span class="live-min">82'</span>
+            </div>
+            <div class="team">
+              <div class="team-badge">🇫🇷</div>
+              <div class="team-name">Lyon</div>
+            </div>
+          </div>
+          <div class="match-broadcast">📺 <strong>Broadcast:</strong>&nbsp;beIN Sports, Canal+, RMC Sport</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Fixtures -->
+    <section>
+      <div class="section-header">
+        <div class="section-title"><span class="icon">🗓️</span> Upcoming Fixtures</div>
+        <a href="#" class="see-all">Full Schedule →</a>
+      </div>
+      <div class="fixture-tabs">
+        <button class="fixture-tab active" onclick="setTab(this,'tomorrow')">Tomorrow</button>
+        <button class="fixture-tab" onclick="setTab(this,'week')">This Week</button>
+        <button class="fixture-tab" onclick="setTab(this,'month')">This Month</button>
+      </div>
+
+      <div class="fixture-list" id="tab-tomorrow">
+        <div class="fixture-item">
+          <div class="fixture-time">20:00<small>BST · Fri 6 Jun</small></div>
+          <div class="fixture-team"><div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>Liverpool</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">Tottenham<div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div></div>
+          <div class="fixture-comp">Premier League<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">Sky Sports</div></div>
+        </div>
+        <div class="fixture-item">
+          <div class="fixture-time">21:00<small>CET · Fri 6 Jun</small></div>
+          <div class="fixture-team"><div class="ft-badge">🇩🇪</div>Leverkusen</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">RB Leipzig<div class="ft-badge">🇩🇪</div></div>
+          <div class="fixture-comp">Bundesliga<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">DAZN</div></div>
+        </div>
+        <div class="fixture-item">
+          <div class="fixture-time">18:30<small>BST · Fri 6 Jun</small></div>
+          <div class="fixture-team"><div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>Wolves</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">Brentford<div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div></div>
+          <div class="fixture-comp">Premier League<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">TNT Sports</div></div>
+        </div>
+        <div class="fixture-item">
+          <div class="fixture-time">20:45<small>CET · Fri 6 Jun</small></div>
+          <div class="fixture-team"><div class="ft-badge">🇮🇹</div>Juventus</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">Lazio<div class="ft-badge">🇮🇹</div></div>
+          <div class="fixture-comp">Serie A<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">DAZN Italy</div></div>
+        </div>
+      </div>
+
+      <div class="fixture-list" id="tab-week" style="display:none">
+        <div class="fixture-item">
+          <div class="fixture-time">20:00<small>BST · Sat 7 Jun</small></div>
+          <div class="fixture-team"><div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>Man Utd</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">Everton<div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div></div>
+          <div class="fixture-comp">Premier League<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">Sky Sports</div></div>
+        </div>
+        <div class="fixture-item">
+          <div class="fixture-time">21:00<small>CET · Sun 8 Jun</small></div>
+          <div class="fixture-team"><div class="ft-badge">🇪🇸</div>Atletico Madrid</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">Valencia<div class="ft-badge">🇪🇸</div></div>
+          <div class="fixture-comp">La Liga<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">Movistar+</div></div>
+        </div>
+        <div class="fixture-item">
+          <div class="fixture-time">20:45<small>CET · Tue 10 Jun</small></div>
+          <div class="fixture-team"><div class="ft-badge">🇩🇪</div>Man City</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">PSG<div class="ft-badge">🇫🇷</div></div>
+          <div class="fixture-comp">Champions League<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">BT Sport</div></div>
+        </div>
+      </div>
+
+      <div class="fixture-list" id="tab-month" style="display:none">
+        <div class="fixture-item">
+          <div class="fixture-time">—<small>Jun 14</small></div>
+          <div class="fixture-team"><div class="ft-badge">🏆</div>UCL Final</div>
+          <div class="fixture-vs">vs</div>
+          <div class="fixture-team right">TBD<div class="ft-badge">🏆</div></div>
+          <div class="fixture-comp">Champions League<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">BT Sport</div></div>
+        </div>
+        <div class="fixture-item">
+          <div class="fixture-time">—<small>Jun 22</small></div>
+          <div class="fixture-team"><div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>Arsenal</div>
+          <div class="fixture-vs">VS</div>
+          <div class="fixture-team right">Man City<div class="ft-badge">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div></div>
+          <div class="fixture-comp">Premier League<div class="badge badge-upcoming" style="font-size:10px;padding:2px 8px;margin-top:4px">Sky Sports</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- In-Article Ad -->
+    <div style="text-align:center;margin:0 0 40px">
+      <div class="ad-placeholder ad-728">📢 In-Article Advertisement — 728×90 (Adsterra / AdSense)</div>
+    </div>
+
+    <!-- Latest News -->
+    <section>
+      <div class="section-header">
+        <div class="section-title"><span class="icon">📰</span> Latest Football News</div>
+        <a href="#" class="see-all">All News →</a>
+      </div>
+      <div class="news-grid">
+        <!-- Featured -->
+        <div class="news-card featured">
+          <div class="news-img">
+            <div class="news-img-placeholder">🏟️</div>
+            <div class="news-cat">World Cup 2026</div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta"><span>📅 June 5, 2026</span><span>✍️ Staff Reporter</span></div>
+            <div class="news-title">FIFA Confirms 48-Team World Cup 2026 Group Stage Draw — Everything You Need To Know</div>
+            <div class="news-excerpt">The official World Cup 2026 group stage draw has been confirmed, with 48 teams set to compete across the United States, Mexico and Canada. Here is the full breakdown of fixtures, broadcast schedules and stadium information for the tournament.</div>
+          </div>
+        </div>
+        <!-- News 2 -->
+        <div class="news-card">
+          <div class="news-img">
+            <div class="news-img-placeholder">⚽</div>
+            <div class="news-cat">Premier League</div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta"><span>📅 June 5, 2026</span></div>
+            <div class="news-title">Arsenal In Pole Position to Win Their First Premier League Title Since 2004</div>
+            <div class="news-excerpt">Mikel Arteta's side sit top with just two games remaining. Here's the run-in and what they need.</div>
+          </div>
+        </div>
+        <!-- News 3 -->
+        <div class="news-card">
+          <div class="news-img">
+            <div class="news-img-placeholder">🌟</div>
+            <div class="news-cat">Transfer News</div>
+          </div>
+          <div class="news-body">
+            <div class="news-meta"><span>📅 June 5, 2026</span></div>
+            <div class="news-title">EXCLUSIVE: Jude Bellingham Linked With Shock Summer Move to PSG</div>
+            <div class="news-excerpt">According to reports from Spain, Bellingham's future at Real Madrid is uncertain with PSG ready to offer record-breaking terms.</div>
+          </div>
+        </div>
+        <!-- News 4 -->
+        <div class="news-card" style="grid-column:1/-1">
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:0;overflow:hidden;border-radius:8px">
+            <div class="news-img" style="width:260px;height:140px;flex-shrink:0">
+              <div class="news-img-placeholder" style="height:100%">🏆</div>
+              <div class="news-cat">Champions League</div>
+            </div>
+            <div class="news-body" style="display:flex;align-items:center">
+              <div>
+                <div class="news-meta"><span>📅 June 4, 2026</span><span>✍️ Match Report</span></div>
+                <div class="news-title">Real Madrid vs Man City Preview: Tactical Breakdown of the Semi-Final Showdown</div>
+                <div class="news-excerpt">A blockbuster semi-final awaits as the two European giants clash at the Bernabeu. We break down the key battles, form guide and predicted lineups for tonight's heavyweight encounter.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- World Cup 2026 Banner -->
+    <div class="wc-banner">
+      <div class="wc-banner-inner">
+        <div class="wc-emoji">🏆</div>
+        <div class="wc-text">
+          <div class="wc-label">⚽ FIFA World Cup 2026</div>
+          <div class="wc-title">USA · Mexico · Canada</div>
+          <div class="wc-sub">48 teams · 16 venues · June–July 2026 · Full coverage, fixtures & official broadcast info</div>
+        </div>
+        <button class="btn-gold">View Coverage →</button>
+      </div>
+    </div>
+
+    <!-- Popular Competitions -->
+    <section>
+      <div class="section-header">
+        <div class="section-title"><span class="icon">🏅</span> Popular Competitions</div>
+      </div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-emoji">🏆</div>
+          <div class="comp-info">
+            <div class="comp-name">World Cup 2026</div>
+            <div class="comp-desc">USA · Mexico · Canada</div>
+          </div>
+          <div class="comp-arrow">›</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-emoji">⭐</div>
+          <div class="comp-info">
+            <div class="comp-name">Champions League</div>
+            <div class="comp-desc">UEFA · Europe</div>
+          </div>
+          <div class="comp-arrow">›</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-emoji">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+          <div class="comp-info">
+            <div class="comp-name">Premier League</div>
+            <div class="comp-desc">England · 20 clubs</div>
+          </div>
+          <div class="comp-arrow">›</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-emoji">🇪🇸</div>
+          <div class="comp-info">
+            <div class="comp-name">La Liga</div>
+            <div class="comp-desc">Spain · 20 clubs</div>
+          </div>
+          <div class="comp-arrow">›</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-emoji">🇮🇹</div>
+          <div class="comp-info">
+            <div class="comp-name">Serie A</div>
+            <div class="comp-desc">Italy · 20 clubs</div>
+          </div>
+          <div class="comp-arrow">›</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-emoji">🇩🇪</div>
+          <div class="comp-info">
+            <div class="comp-name">Bundesliga</div>
+            <div class="comp-desc">Germany · 18 clubs</div>
+          </div>
+          <div class="comp-arrow">›</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competition Highlights -->
+    <section>
+      <div class="section-header">
+        <div class="section-title"><span class="icon">📊</span> Competition Highlights</div>
+        <a href="#" class="see-all">All Results →</a>
+      </div>
+      <div class="comp-section-grid">
+        <!-- UCL -->
+        <div class="comp-full-card">
+          <div class="comp-header">
+            <div class="comp-header-emoji">⭐</div>
+            <div>
+              <div class="comp-header-name">Champions League</div>
+              <div class="comp-header-sub">Semi-Final · Second Leg</div>
+            </div>
+          </div>
+          <div class="comp-matches">
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">Real Madrid</div>
+                <div class="mini-team">Manchester City</div>
+              </div>
+              <div class="mini-score">2<br>1</div>
+              <div class="mini-time" style="color:var(--live);font-weight:700">73'</div>
+            </div>
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">PSG</div>
+                <div class="mini-team">Bayern Munich</div>
+              </div>
+              <div class="mini-score">1<br>2</div>
+              <div class="mini-time">FT</div>
+            </div>
+          </div>
+        </div>
+        <!-- PL -->
+        <div class="comp-full-card">
+          <div class="comp-header">
+            <div class="comp-header-emoji">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+            <div>
+              <div class="comp-header-name">Premier League</div>
+              <div class="comp-header-sub">Matchweek 37</div>
+            </div>
+          </div>
+          <div class="comp-matches">
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">Arsenal</div>
+                <div class="mini-team">Newcastle</div>
+              </div>
+              <div class="mini-score">3<br>1</div>
+              <div class="mini-time">FT</div>
+            </div>
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">Liverpool</div>
+                <div class="mini-team">Aston Villa</div>
+              </div>
+              <div class="mini-score">2<br>2</div>
+              <div class="mini-time">FT</div>
+            </div>
+          </div>
+        </div>
+        <!-- La Liga -->
+        <div class="comp-full-card">
+          <div class="comp-header">
+            <div class="comp-header-emoji">🇪🇸</div>
+            <div>
+              <div class="comp-header-name">La Liga</div>
+              <div class="comp-header-sub">Jornada 36</div>
+            </div>
+          </div>
+          <div class="comp-matches">
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">Barcelona</div>
+                <div class="mini-team">Sevilla</div>
+              </div>
+              <div class="mini-score">3<br>0</div>
+              <div class="mini-time" style="color:var(--live);font-weight:700">88'</div>
+            </div>
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">Real Madrid</div>
+                <div class="mini-team">Betis</div>
+              </div>
+              <div class="mini-score">2<br>0</div>
+              <div class="mini-time">FT</div>
+            </div>
+          </div>
+        </div>
+        <!-- Serie A -->
+        <div class="comp-full-card">
+          <div class="comp-header">
+            <div class="comp-header-emoji">🇮🇹</div>
+            <div>
+              <div class="comp-header-name">Serie A</div>
+              <div class="comp-header-sub">Giornata 36</div>
+            </div>
+          </div>
+          <div class="comp-matches">
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">Inter Milan</div>
+                <div class="mini-team">AC Milan</div>
+              </div>
+              <div class="mini-score">–<br>–</div>
+              <div class="mini-time">21:00</div>
+            </div>
+            <div class="mini-match">
+              <div class="mini-teams">
+                <div class="mini-team">Napoli</div>
+                <div class="mini-team">Juventus</div>
+              </div>
+              <div class="mini-score">1<br>1</div>
+              <div class="mini-time">FT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Ad -->
+    <div style="text-align:center">
+      <div class="ad-placeholder ad-300">📢 Sidebar Ad<br>300×250<br>Adsterra / AdSense</div>
+    </div>
+
+    <!-- Search -->
+    <div class="sidebar-widget">
+      <div class="widget-title">🔍 Search</div>
+      <div class="widget-body">
+        <div class="search-box">
+          <input type="text" placeholder="Search matches, news, teams...">
+          <button>🔍</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Posts -->
+    <div class="sidebar-widget">
+      <div class="widget-title">🕐 Recent Posts</div>
+      <div class="widget-body" style="padding:0 18px">
+        <div class="post-list">
+          <div class="post-item">
+            <div class="post-thumb">🏆</div>
+            <div class="post-info">
+              <div class="post-title">World Cup 2026 — Full Group Stage Draw Results</div>
+              <div class="post-date">June 5, 2026</div>
+            </div>
+          </div>
+          <div class="post-item">
+            <div class="post-thumb">⚽</div>
+            <div class="post-info">
+              <div class="post-title">Real Madrid vs Man City: Match Preview & Predicted XI</div>
+              <div class="post-date">June 5, 2026</div>
+            </div>
+          </div>
+          <div class="post-item">
+            <div class="post-thumb">📰</div>
+            <div class="post-info">
+              <div class="post-title">Premier League Top 4 Race: Who Finishes Where?</div>
+              <div class="post-date">June 4, 2026</div>
+            </div>
+          </div>
+          <div class="post-item">
+            <div class="post-thumb">🌟</div>
+            <div class="post-info">
+              <div class="post-title">Bellingham Transfer Rumours: What We Know So Far</div>
+              <div class="post-date">June 4, 2026</div>
+            </div>
+          </div>
+          <div class="post-item">
+            <div class="post-thumb">🇩🇪</div>
+            <div class="post-info">
+              <div class="post-title">Bayern Munich vs Dortmund: Der Klassiker Preview</div>
+              <div class="post-date">June 3, 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Posts -->
+    <div class="sidebar-widget">
+      <div class="widget-title">🔥 Popular Posts</div>
+      <div class="widget-body" style="padding:0 18px">
+        <div class="post-list">
+          <div class="post-item">
+            <div class="post-thumb">🏆</div>
+            <div class="post-info">
+              <div class="post-title">World Cup 2026 Schedule — All 104 Fixtures Listed</div>
+              <div class="post-date">⭐ 48,200 views</div>
+            </div>
+          </div>
+          <div class="post-item">
+            <div class="post-thumb">📺</div>
+            <div class="post-info">
+              <div class="post-title">How to Watch Champions League Free Legally</div>
+              <div class="post-date">⭐ 32,100 views</div>
+            </div>
+          </div>
+          <div class="post-item">
+            <div class="post-thumb">⚽</div>
+            <div class="post-info">
+              <div class="post-title">Premier League 2025–26 Table & Standings</div>
+              <div class="post-date">⭐ 28,500 views</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="sidebar-widget">
+      <div class="widget-title">📂 Categories</div>
+      <div class="widget-body" style="padding:8px 10px">
+        <div class="cat-list">
+          <div class="cat-item"><div class="cat-name">World Cup 2026</div><div class="cat-count">148</div></div>
+          <div class="cat-item"><div class="cat-name">Premier League</div><div class="cat-count">312</div></div>
+          <div class="cat-item"><div class="cat-name">Champions League</div><div class="cat-count">267</div></div>
+          <div class="cat-item"><div class="cat-name">La Liga</div><div class="cat-count">189</div></div>
+          <div class="cat-item"><div class="cat-name">Serie A</div><div class="cat-count">145</div></div>
+          <div class="cat-item"><div class="cat-name">Bundesliga</div><div class="cat-count">121</div></div>
+          <div class="cat-item"><div class="cat-name">Transfer News</div><div class="cat-count">204</div></div>
+          <div class="cat-item"><div class="cat-name">Match Results</div><div class="cat-count">456</div></div>
+          <div class="cat-item"><div class="cat-name">Live Scores</div><div class="cat-count">89</div></div>
+          <div class="cat-item"><div class="cat-name">Team Analysis</div><div class="cat-count">77</div></div>
+          <div class="cat-item"><div class="cat-name">Player Analysis</div><div class="cat-count">63</div></div>
+          <div class="cat-item"><div class="cat-name">Football News</div><div class="cat-count">534</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Media -->
+    <div class="sidebar-widget">
+      <div class="widget-title">📱 Follow Us</div>
+      <div class="widget-body">
+        <div class="social-grid">
+          <button class="social-btn social-fb">👍 Facebook</button>
+          <button class="social-btn social-tw">𝕏 Twitter</button>
+          <button class="social-btn social-yt">▶ YouTube</button>
+          <button class="social-btn social-tg">✈ Telegram</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second Sidebar Ad -->
+    <div style="text-align:center">
+      <div class="ad-placeholder ad-300" style="height:120px">📢 Sidebar Ad 300×120</div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-ad">
+    <div class="ad-placeholder ad-728">📢 Footer Banner Advertisement — 728×90 (Adsterra / AdSense)</div>
+  </div>
+  <div class="footer-inner">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <a href="/" class="logo">
+        <div class="logo-icon">⚽</div>
+        Football<span>Live</span>Hub
+      </a>
+      <p class="footer-about">Football Live Hub is your ultimate source for live football scores, fixtures, results, and news from around the world. We only provide official broadcast information. No pirated streams.</p>
+      <div class="footer-social">
+        <a href="#" title="Facebook">👍</a>
+        <a href="#" title="Twitter">𝕏</a>
+        <a href="#" title="YouTube">▶</a>
+        <a href="#" title="Telegram">✈</a>
+        <a href="#" title="Instagram">📷</a>
+      </div>
+    </div>
+    <!-- Competitions -->
+    <div>
+      <div class="footer-heading">Competitions</div>
+      <ul class="footer-links">
+        <li><a href="#">World Cup 2026</a></li>
+        <li><a href="#">Champions League</a></li>
+        <li><a href="#">Premier League</a></li>
+        <li><a href="#">La Liga</a></li>
+        <li><a href="#">Serie A</a></li>
+        <li><a href="#">Bundesliga</a></li>
+        <li><a href="#">Ligue 1</a></li>
+        <li><a href="#">MLS</a></li>
+      </ul>
+    </div>
+    <!-- Quick Links -->
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#">Live Scores</a></li>
+        <li><a href="#">Fixtures</a></li>
+        <li><a href="#">Results</a></li>
+        <li><a href="#">Football News</a></li>
+        <li><a href="#">Transfer News</a></li>
+        <li><a href="#">Team Analysis</a></li>
+        <li><a href="#">Player Analysis</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <!-- Policies -->
+    <div>
+      <div class="footer-heading">Information</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Disclaimer</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">DMCA Policy</a></li>
+        <li><a href="#">Editorial Policy</a></li>
+        <li><a href="#">Advertise</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 <strong>Football Live Hub</strong> · footballlivehub.blogspot.com · All Rights Reserved</div>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">DMCA</a>
+      <a href="#">Sitemap</a>
+      <a href="#">Contact</a>
+    </div>
+    <div style="color:var(--text3)">⚽ Only Official Broadcast Info · No Pirated Streams</div>
+  </div>
+</footer>
+
+<script>
+  // Fixture Tabs
+  function setTab(btn, tab) {
+    document.querySelectorAll('.fixture-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['tomorrow','week','month'].forEach(id => {
+      const el = document.getElementById('tab-'+id);
+      if (el) el.style.display = id === tab ? 'flex' : 'none';
+    });
+  }
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.opacity = '1';
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.match-card, .news-card, .comp-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition += ', opacity .5s ease';
+    observer.observe(el);
+  });
+
+  // Live time update
+  function updateLiveMinutes() {
+    document.querySelectorAll('.live-min').forEach(el => {
+      const curr = parseInt(el.textContent);
+      if (!isNaN(curr) && curr < 90) {
+        // Simulate slow advancing
+      }
+    });
+  }
+</script>
+</body>
+</html>
